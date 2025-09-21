@@ -1,0 +1,14 @@
+name: fl_env
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  # Binary wheels with native deps
+  - cffi
+  - cryptography
+  - numpy=1.26
+  - scipy
+  - pip:
+      - -r requirements.txt
+

@@ -1,0 +1,48 @@
+# Configuration for FLAIR Strategy
+# FLAIR (Federated Learning Adversary Identification and Reputation)
+
+general:
+  use_wandb: false
+  random_seed: 42
+
+model:
+  name: "CNN"  # or "MLP", "ResNet18"
+  learning_rate: 0.01
+
+server:
+  strategy: "FLAIR"
+  num_rounds: 10
+  fraction_fit: 1.0
+  fraction_eval: 1.0
+  dataset_size: 1.0
+  batch_size: 32
+  
+  # FLAIR-specific parameters
+  c_max: 2              # Number of clients to punish from top and bottom
+  mu: 0.9               # Reputation decay factor (0 < mu < 1)
+  punishment_weight: -1.0  # Weight for punished clients (negative)
+  reward_weight: 1.0       # Weight for rewarded clients (positive)
+
+client:
+  num_clients: 10
+  local_epochs: 5
+  batch_size: 32
+
+attack:
+  type: "Sign Flip"     # "Label Flip", "Sign Flip", "Gaussian Noise", or null for no attack
+  num_malicious_clients: 2
+  activation_round: 1   # Round when attack starts (must be >= 1)
+  
+  # For Gaussian Noise attack
+  mean: 0.0
+  std: 0.1
+
+defence:
+  activation_round: 1
+  num_selected_clients: 10
+  server_dataset_percentage: 1.0
+
+backend:
+  client_resources:
+    num_cpus: 2
+    num_gpus: 0.0
